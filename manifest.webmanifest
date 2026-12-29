@@ -1,0 +1,23 @@
+
+{
+  "id": "./",
+  "name": "MONEY MATE - Personal Finance",
+  "short_name": "MONEY MATE",
+  "description": "Your personal finance companion. Track income, expenses and savings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7f4",
+  "theme_color": "#102d27",
+  "lang": "en",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
