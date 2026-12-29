@@ -295,6 +295,127 @@ footer {
   .balance { font-size: 27px; }
   .container { padding: 17px 12px; }
 }
+
+/* MONEY MATE - LESSON 05 UI UPGRADE */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+.container {
+  padding-bottom: 110px;
+}
+
+.balance-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #102d27, #28664d);
+  border: 1px solid #315f4d;
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  right: -65px;
+  top: -65px;
+}
+
+.card,
+.panel {
+  box-shadow: 0 5px 18px #102d2708;
+}
+
+.panel {
+  scroll-margin-top: 20px;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  min-height: 46px;
+}
+
+.submit {
+  min-height: 49px;
+  transition: opacity .2s, transform .2s;
+}
+
+.submit:active {
+  transform: scale(.98);
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #ffffffee;
+  border-top: 1px solid #e6ebe6;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  color: #819087;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.bottom-nav a span {
+  font-size: 19px;
+}
+
+.bottom-nav a:active {
+  background: #dcefe5;
+  color: #123b30;
+}
+
+section[id] {
+  scroll-margin-top: 18px;
+}
+
+@media (min-width: 700px) {
+  .bottom-nav {
+    left: 50%;
+    right: auto;
+    width: 420px;
+    transform: translateX(-50%);
+    border: 1px solid #e6ebe6;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+  }
+}
+
 </style>
 </head>
 
@@ -309,7 +430,7 @@ footer {
   <div class="badge">V1.0</div>
 </header>
 
-<section class="balance-card">
+
   <div class="small-label">TOTAL BALANCE</div>
   <div class="balance" id="balance">฿0.00</div>
 
@@ -336,7 +457,7 @@ footer {
   </div>
 </div>
 
-<section class="panel">
+<section class="panel" id="add">
   <h2>＋ Add Transaction</h2>
 
   <div class="type-buttons">
@@ -382,7 +503,7 @@ footer {
   </form>
 </section>
 
-<section class="panel">
+<section class="panel" id="history">
   <h2>Recent Transactions</h2>
   <div id="transactionList">
     <div class="empty">No transactions yet.</div>
@@ -395,6 +516,23 @@ footer {
 </footer>
 
 </div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="#home">
+    <span>⌂</span>
+    <small>Home</small>
+  </a>
+
+  <a href="#add">
+    <span>＋</span>
+    <small>Add</small>
+  </a>
+
+  <a href="#history">
+    <span>↕</span>
+    <small>History</small>
+  </a>
+</nav>
 
 <script>
 const STORAGE_KEY = "moneyMateTransactionsV1";
