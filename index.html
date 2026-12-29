@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d27">
+<title>MONEY MATE - Your Money, Your Future</title>
+
+<style>
+:root {
+  --green: #123b30;
+  --mint: #dcefe5;
+  --bg: #f5f7f4;
+  --white: #ffffff;
+  --text: #202b26;
+  --muted: #819087;
+  --red: #d85b5b;
+  --border: #e6ebe6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 22px 17px 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 850;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #68a889;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.badge {
+  background: var(--mint);
+  color: var(--green);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #123b30, #245b46);
+  color: white;
+  padding: 24px;
+  border-radius: 22px;
+  margin-bottom: 19px;
+  box-shadow: 0 8px 25px #123b301c;
+}
+
+.small-label {
+  font-size: 11px;
+  color: #c1d9ce;
+  letter-spacing: 1px;
+}
+
+.balance {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 10px 0 22px;
+  word-break: break-word;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #c1d9ce;
+  margin-bottom: 7px;
+}
+
+.stat-value {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 17px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+}
+
+.card-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.card-value {
+  font-size: 18px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.income {
+  color: #25865b;
+}
+
+.expense {
+  color: var(--red);
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin: 14px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 15px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #5d9b7d;
+}
+
+.type-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.type-button {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: white;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.type-button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.submit {
+  margin-top: 19px;
+  width: 100%;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.submit:active {
+  opacity: .8;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.tx-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--bg);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.tx-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-name {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tx-date {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.tx-right {
+  text-align: right;
+}
+
+.tx-amount {
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.delete {
+  border: none;
+  background: transparent;
+  color: var(--red);
+  font-size: 11px;
+  padding: 8px 0 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 28px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+@media (max-width: 360px) {
+  .balance { font-size: 27px; }
+  .container { padding: 17px 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">MONEY<span>MATE</span></div>
+    <div class="tagline">YOUR MONEY. YOUR FUTURE.</div>
+  </div>
+  <div class="badge">V1.0</div>
+</header>
+
+<section class="balance-card">
+  <div class="small-label">TOTAL BALANCE</div>
+  <div class="balance" id="balance">฿0.00</div>
+
+  <div class="stats">
+    <div>
+      <div class="stat-label">TOTAL INCOME</div>
+      <div class="stat-value" id="totalIncome">฿0.00</div>
+    </div>
+    <div>
+      <div class="stat-label">TOTAL EXPENSE</div>
+      <div class="stat-value" id="totalExpense">฿0.00</div>
+    </div>
+  </div>
+</section>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">📈 Income</div>
+    <div class="card-value income" id="incomeCard">฿0.00</div>
+  </div>
+  <div class="card">
+    <div class="card-label">📉 Expense</div>
+    <div class="card-value expense" id="expenseCard">฿0.00</div>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>＋ Add Transaction</h2>
+
+  <div class="type-buttons">
+    <button type="button" class="type-button active"
+      id="incomeBtn" onclick="setType('income')">
+      ＋ Income
+    </button>
+    <button type="button" class="type-button"
+      id="expenseBtn" onclick="setType('expense')">
+      − Expense
+    </button>
+  </div>
+
+  <form id="transactionForm">
+    <label for="amount">Amount (THB)</label>
+    <input id="amount" type="number"
+      min="0.01" step="0.01"
+      placeholder="Enter amount" required>
+
+    <label for="category">Category</label>
+    <select id="category" required>
+      <option value="Salary">Salary</option>
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Bills">Bills</option>
+      <option value="Health">Health</option>
+      <option value="Education">Education</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="note">Description</label>
+    <input id="note" type="text"
+      maxlength="80" placeholder="What was this for?">
+
+    <label for="date">Date</label>
+    <input id="date" type="date" required>
+
+    <button class="submit" type="submit">
+      Save Transaction
+    </button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Recent Transactions</h2>
+  <div id="transactionList">
+    <div class="empty">No transactions yet.</div>
+  </div>
+</section>
+
+<footer>
+  MONEY MATE © 2026<br>
+  Your Money. Your Future.
+</footer>
+
+</div>
+
+<script>
+const STORAGE_KEY = "moneyMateTransactionsV1";
+
+let transactions = [];
+let currentType = "income";
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+    transactions = Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    transactions = [];
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(transactions)
+    );
+  } catch (error) {
+    alert("Unable to save data on this device.");
+  }
+}
+
+function money(value) {
+  return new Intl.NumberFormat("th-TH", {
+    style: "currency",
+    currency: "THB",
+    minimumFractionDigits: 2
+  }).format(value);
+}
+
+function setType(type) {
+  currentType = type;
+
+  document.getElementById("incomeBtn")
+    .classList.toggle("active", type === "income");
+
+  document.getElementById("expenseBtn")
+    .classList.toggle("active", type === "expense");
+}
+
+function render() {
+  const income = transactions
+    .filter(t => t.type === "income")
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const expense = transactions
+    .filter(t => t.type === "expense")
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const balance = income - expense;
+
+  document.getElementById("balance").textContent =
+    money(balance);
+
+  document.getElementById("totalIncome").textContent =
+    money(income);
+
+  document.getElementById("totalExpense").textContent =
+    money(expense);
+
+  document.getElementById("incomeCard").textContent =
+    money(income);
+
+  document.getElementById("expenseCard").textContent =
+    money(expense);
+
+  const list = document.getElementById("transactionList");
+  list.replaceChildren();
+
+  if (transactions.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No transactions yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  const sorted = [...transactions].sort((a, b) =>
+    b.date.localeCompare(a.date) ||
+    b.id - a.id
+  );
+
+  sorted.forEach(t => {
+    const row = document.createElement("div");
+    row.className = "transaction";
+
+    const icon = document.createElement("div");
+    icon.className = "tx-icon";
+    icon.textContent =
+      t.type === "income" ? "💰" : "🛍️";
+
+    const info = document.createElement("div");
+    info.className = "tx-info";
+
+    const name = document.createElement("div");
+    name.className = "tx-name";
+    name.textContent = t.note || t.category;
+
+    const date = document.createElement("div");
+    date.className = "tx-date";
+    date.textContent = t.date + " • " + t.category;
+
+    info.append(name, date);
+
+    const right = document.createElement("div");
+    right.className = "tx-right";
+
+    const amount = document.createElement("div");
+    amount.className = "tx-amount " +
+      (t.type === "income" ? "income" : "expense");
+
+    amount.textContent =
+      (t.type === "income" ? "+" : "−") +
+      money(t.amount);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.type = "button";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => deleteTransaction(t.id));
+
+    right.append(amount, del);
+    row.append(icon, info, right);
+    list.appendChild(row);
+  });
+}
+
+function deleteTransaction(id) {
+  if (!confirm("Delete this transaction?")) return;
+
+  transactions = transactions.filter(t => t.id !== id);
+  saveData();
+  render();
+}
+
+document.getElementById("date").value =
+  new Date().toLocaleDateString("en-CA");
+
+document.getElementById("transactionForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const amount = Number(
+      document.getElementById("amount").value
+    );
+
+    const category =
+      document.getElementById("category").value;
+
+    const note =
+      document.getElementById("note").value.trim();
+
+    const date =
+      document.getElementById("date").value;
+
+    if (!Number.isFinite(amount) ||
+        amount <= 0 || !date) {
+      alert("Please enter valid transaction details.");
+      return;
+    }
+
+    transactions.push({
+      id: Date.now() + Math.random(),
+      type: currentType,
+      amount: Math.round(amount * 100) / 100,
+      category,
+      note,
+      date
+    });
+
+    saveData();
+    render();
+
+    this.reset();
+
+    document.getElementById("date").value =
+      new Date().toLocaleDateString("en-CA");
+
+    setType("income");
+    document.getElementById("amount").focus();
+  });
+
+loadData();
+render();
+</script>
+</body>
+</html>
